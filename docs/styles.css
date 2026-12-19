@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap");
+
+:root {
+  --book-font: "Noto Serif Bengali", "Times New Roman", serif;
+  --book-ink: #202b29;
+  --book-accent: #155c50;
+  --book-accent-dark: #0e433a;
+  --book-border: #cbd8d4;
+  --book-surface: #eef5f2;
+}
+
+body {
+  font-family: var(--book-font);
+  color: var(--book-ink);
+}
+
+main.content {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+main.content :is(h1, h2, h3, h4) {
+  color: var(--book-accent-dark);
+  font-family: var(--book-font);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+main.content a {
+  color: var(--book-accent);
+  text-underline-offset: 0.16em;
+}
+
+main.content a:hover {
+  color: var(--book-accent-dark);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--book-accent);
+  outline-offset: 3px;
+}
+
+#quarto-sidebar,
+#TOC {
+  font-family: var(--book-font);
+  line-height: 1.5;
+}
+
+#quarto-sidebar .sidebar-item .active,
+#TOC .nav-link.active {
+  color: var(--book-accent-dark);
+  font-weight: 700;
+}
+
+main.content table {
+  width: 100%;
+  margin-block: 1rem 1.5rem;
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+
+main.content table :is(th, td) {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--book-border);
+  vertical-align: top;
+}
+
+main.content table thead th {
+  background: var(--book-surface);
+  color: var(--book-accent-dark);
+}
+
+main.content table td > :last-child {
+  margin-bottom: 0;
+}
+
+main.content a[href^="downloads/"][href$=".docx"] {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--book-border);
+  border-radius: 0.25rem;
+  background: var(--book-surface);
+  font-weight: 600;
+}
+
+main.content blockquote {
+  border-inline-start-color: var(--book-accent);
+}
+
+main.content .cell-output-display:has(.mermaid) {
+  overflow-x: auto;
+  text-align: center;
+}
+
+main.content svg[id^="mermaid"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+main.content svg[id^="mermaid"] :is(text, foreignObject) {
+  font-family: var(--book-font) !important;
+}
+
+@media (max-width: 575.98px) {
+  main.content table:has(tr > :nth-child(3)) {
+    display: block;
+    overflow-x: auto;
+  }
+
+  main.content table :is(th, td) {
+    padding: 0.35rem 0.45rem;
+  }
+}

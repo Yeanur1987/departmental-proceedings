@@ -1,0 +1,49 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - "downloads/*.docx"
+
+book:
+  title: "বিভাগীয় মামলা নিষ্পত্তি নির্দেশিকা"
+  search: true
+  page-navigation: true
+  sidebar:
+    style: docked
+    background: light
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - contents.qmd
+    - batch-01.qmd
+    - batch-02.qmd
+    - batch-03.qmd
+    - batch-04.qmd
+    - batch-05.qmd
+    - batch-06.qmd
+    - annexure-01.qmd
+    - annexure-02.qmd
+    - annexure-03.qmd
+    - annexure-04.qmd
+    - annexure-05.qmd
+    - annexure-06.qmd
+    - annexure-07.qmd
+    - annexure-08.qmd
+    - annexure-09.qmd
+
+lang: bn
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    mainfont: "Noto Serif Bengali"
+    fontsize: 18px
+    linestretch: 1.8
+    number-sections: false
+    toc: true
+    toc-title: "এই পৃষ্ঠায়"
+    toc-depth: 3
+    toc-location: right
+
+editor: source
