@@ -1,0 +1,52 @@
+name: Publish Quarto book
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import initial publication bundle
+        id: import
+        shell: bash
+        run: |
+          if [ -f departmental-proceedings-publication.zip ]; then
+            unzip -q departmental-proceedings-publication.zip
+            mkdir -p docs/downloads
+            cp -a downloads/. docs/downloads/
+            git rm departmental-proceedings-publication.zip
+            git add .
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Install Quarto book source and rendered pages'
+            git push origin main
+            echo 'imported=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: quarto-dev/quarto-actions/setup@v2
+        if: steps.import.outputs.imported != 'true'
+      - name: Render subsequent revisions
+        if: steps.import.outputs.imported != 'true'
+        run: quarto render --to html
+      - name: Verify output
+        run: |
+          test -f docs/index.html
+          test -f docs/contents.html
+          test -f docs/search.json
+          touch docs/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
